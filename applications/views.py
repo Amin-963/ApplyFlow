@@ -3,6 +3,7 @@ from .models import JobApplication
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect , get_object_or_404
 from .forms import ApplicationForm
+from django.http import HttpResponseNotAllowed
 
 @login_required
 def application_list(request):
@@ -43,3 +44,12 @@ def application_edit(request,application_id):
         app = ApplicationForm(instance=application)
     
     return render(request,"applications/edit.html",{"app":app})
+@login_required
+def application_delete(request,application_id):
+    application = get_object_or_404(JobApplication, id=application_id, user=request.user)
+
+    if request.method == "POST":
+        application.delete()
+        return redirect("application_list")
+    else:
+         return HttpResponseNotAllowed(["POST"])
