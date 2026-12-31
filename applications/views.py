@@ -1,3 +1,45 @@
 from django.shortcuts import render
+from .models import JobApplication
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect , get_object_or_404
+from .forms import ApplicationForm
 
-# Create your views here.
+@login_required
+def application_list(request):
+    user = request.user
+    applications = JobApplication.objects.filter(user=user).order_by("-created_at")
+    applied_count = JobApplication.objects.filter(status="applied",user=user).count()
+    interview_count = JobApplication.objects.filter(status="interview",user=user).count()
+    rejected_count = JobApplication.objects.filter(status="rejected",user=user).count()
+    offer_count = JobApplication.objects.filter(status="offer",user=user).count()
+    return render(request, "applications/user.html", {"applications": applications,
+    "applied_count":applied_count,
+    "interview_count":interview_count,
+    "rejected_count":rejected_count,
+    "offer_count":offer_count,
+    })
+@login_required
+def application_create(request):
+    if request.method == "POST":
+        form = ApplicationForm(request.POST)
+        if form.is_valid():
+            application=form.save(commit=False)
+            application.user = request.user
+            application.save()
+            return redirect("application_list")
+    else:
+        form = ApplicationForm()
+    return render (request, "applications/create.html",{"form":form})
+@login_required
+def application_edit(request,application_id):
+    application = get_object_or_404(JobApplication, id=application_id, user=request.user)
+
+    if request.method == "POST":
+        app = ApplicationForm(request.POST, instance=application)
+        if app.is_valid():
+            app.save()
+            return redirect("application_list")
+    else:
+        app = ApplicationForm(instance=application)
+    
+    return render(request,"applications/edit.html",{"app":app})

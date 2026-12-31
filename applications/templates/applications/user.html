@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ApplyFlow</title>
+</head>
+<body>
+    <h1>My Applications</h1>
+    <a href="{% url 'application_create' %}">+ Add Application </a>
+    Total Applications:{{ applications|length }}
+    <p>Applied: {{ applied_count }}</p>
+    <p>Interview: {{ interview_count }}</p>
+    <p>Offer: {{ offer_count }}</p>
+    <p>Rejected: {{ rejected_count }}</p>
+    {% for application in applications %}
+    <div>
+    {{ application.company }}
+    <a href="{% url 'application_edit' application.id %}">Edit</a>
+    </div>
+    <div>
+    {{ application.position }}
+    </div>
+    <div>
+    {{application.status}}
+    </div>
+    <div>
+    {{application.created_at}}
+    </div>
+    {% endfor %}
+</body>
+</html>

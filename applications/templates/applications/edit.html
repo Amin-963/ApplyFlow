@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ApplyFlow</title>
+</head>
+<body>
+    <h1>Edit Application</h1>
+    <form method="post">
+    {%csrf_token%}
+    {{app.as_p}}
+    <button type="submit">Update Application</button>
+    </form>
+</body>
+</html>
