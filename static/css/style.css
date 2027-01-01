@@ -218,3 +218,147 @@ button {
         align-items: flex-start;
     }
 }
+/* Authentication Pages */
+
+body {
+    background-color: #202936;
+    color: #F1F4F8;
+    font-family: Arial, sans-serif;
+}
+form:not([method="get"]) {
+    background-color: #293646;
+    border: 1px solid #3B4A5D;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 400px;
+    margin: 60px auto;
+}
+
+form:not([method="get"]) div {
+    margin-bottom: 20px;
+}
+
+form:not([method="get"]) label {
+    display: block;
+    margin-bottom: 8px;
+    color: #F1F4F8;
+}
+
+form:not([method="get"]) input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: #202936;
+    color: #F1F4F8;
+    border: 1px solid #3B4A5D;
+    border-radius: 7px;
+}
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.password-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-wrapper button {
+    background-color: #5685E8;
+    color: #FFFFFF;
+    padding: 12px 16px;
+    white-space: nowrap;
+}
+form button[type="submit"] {
+    background-color: #5685E8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 24px;
+    cursor: pointer;
+}
+.password-wrapper button {
+    background-color: #5685E8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+/* Application Forms */
+
+.form-container {
+    background-color: #293646;
+    border: 1px solid #3B4A5D;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 60px auto;
+    box-sizing: border-box;
+}
+
+.form-container h1 {
+    color: #F1F4F8;
+    margin-bottom: 25px;
+}
+
+.form-container p {
+    margin-bottom: 18px;
+    color: #AAB5C4;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 8px;
+    background-color: #202936;
+    color: #F1F4F8;
+    border: 1px solid #3B4A5D;
+    border-radius: 7px;
+}
+
+.form-container button {
+    background-color: #5685E8;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 24px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+/* Application Details */
+
+.detail-container {
+    background-color: #293646;
+    border: 1px solid #3B4A5D;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 650px;
+    margin: 60px auto;
+    box-sizing: border-box;
+}
+
+.detail-container h1 {
+    color: #F1F4F8;
+    margin-bottom: 30px;
+}
+
+.detail-container p {
+    color: #AAB5C4;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.detail-container a {
+    color: #5685E8;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+.detail-container a:hover {
+    text-decoration: underline;
+}

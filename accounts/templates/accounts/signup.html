@@ -3,6 +3,7 @@
 <head>
     {% load static %}
     <title>ApplyFlow</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <h1>Create Account</h1>
@@ -14,13 +15,17 @@
     </div>
     <div>
     {{ form.password1.label_tag }}
+    <div class="password-wrapper">
     {{ form.password1 }}
     <button type="button" id="Show-Hide1">Show</button>
     </div>
+    </div>
     <div>
     {{ form.password2.label_tag }}
+    <div class="password-wrapper">
     {{ form.password2 }}
     <button type="button" id="Show-Hide2">Show</button>
+    </div>
     </div>
     <button type="submit">Sign Up</button>
     </form>

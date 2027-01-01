@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
+    {% load static %}
     <title>ApplyFlow</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <h1>Add New Application</h1>
+    <div class="form-container">
     <form method="post">
     {%csrf_token%}
     {{form.as_p}}
     <button type="submit">Save Application</button>
     </form>
+    </div>
 </body>
 </html>
