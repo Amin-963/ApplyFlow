@@ -6,11 +6,41 @@
 <body>
     <h1>My Applications</h1>
     <a href="{% url 'application_create' %}">+ Add Application </a>
+    <form method="post" action="{% url 'logout'%}">
+    {%csrf_token%}
+    <button type="submit">Logout</button>
+    </form>
+    <form method="get">
+
+    <!-- Search -->
+    <input name="q" value="{{ request.GET.q }}" placeholder="Search company or position">
+
+    <!-- Status Filter -->
+    <select name="status">
+        <option value="" {% if not request.GET.status %}selected{% endif %}>All Statuses</option>
+        <option value="applied" {% if request.GET.status == "applied" %}selected{% endif %}>Applied</option>
+        <option value="interview" {% if request.GET.status == "interview" %}selected{% endif %}>Interview</option>
+        <option value="offer" {% if request.GET.status == "offer" %}selected{% endif %}>Offer</option>
+        <option value="rejected" {% if request.GET.status == "rejected" %}selected{% endif %}>Rejected</option>
+        <option value="wishlist" {% if request.GET.status == "wishlist" %}selected{% endif %}>Wishlist</option>
+    </select>
+
+    <!-- Sorting -->
+    <select name="sort">
+        <option value="newest" {% if request.GET.sort == "newest" or not request.GET.sort %}selected{% endif %}>Newest First</option>
+        <option value="oldest" {% if request.GET.sort == "oldest" %}selected{% endif %}>Oldest First</option>
+        <option value="company" {% if request.GET.sort == "company" %}selected{% endif %}>Company Name (A-Z)</option>
+    </select>
+
+    <button type="submit">Apply</button>
+
+</form>
     Total Applications:{{ applications|length }}
     <p>Applied: {{ applied_count }}</p>
     <p>Interview: {{ interview_count }}</p>
     <p>Offer: {{ offer_count }}</p>
     <p>Rejected: {{ rejected_count }}</p>
+    <p>Wishlist:{{wishlist_count}}</p>
     {% for application in applications %}
     <div>
     {{ application.company }}

@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect , get_object_or_404
 from .forms import ApplicationForm
 from django.http import HttpResponseNotAllowed
-
+from django.db.models import Q
 @login_required
 def application_list(request):
     user = request.user
@@ -13,11 +13,26 @@ def application_list(request):
     interview_count = JobApplication.objects.filter(status="interview",user=user).count()
     rejected_count = JobApplication.objects.filter(status="rejected",user=user).count()
     offer_count = JobApplication.objects.filter(status="offer",user=user).count()
+    wishlist_count = JobApplication.objects.filter(status="wishlist", user=user).count()
+    search = request.GET.get("q", "")
+    if search:
+        applications = applications.filter(Q(company__icontains=search)|Q(position__icontains=search))
+    search_status = request.GET.get("status", "")
+    if search_status:
+        applications = applications.filter(status=search_status)
+    sort = request.GET.get("sort", "newest")
+    if sort == "oldest":
+        applications = applications.order_by("created_at")
+    if sort == "newest":
+        applications = applications.order_by("-created_at")
+    if sort == "company":
+        applications = applications.order_by("company")
     return render(request, "applications/user.html", {"applications": applications,
     "applied_count":applied_count,
     "interview_count":interview_count,
     "rejected_count":rejected_count,
     "offer_count":offer_count,
+    "wishlist_count": wishlist_count,
     })
 @login_required
 def application_create(request):
