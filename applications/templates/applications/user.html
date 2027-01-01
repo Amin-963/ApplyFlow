@@ -1,15 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
+    {% load static %}
     <title>ApplyFlow</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <h1>My Applications</h1>
-    <a href="{% url 'application_create' %}">+ Add Application </a>
+    <div class="dashboard">
+    <aside class="sidebar">
+    <h2>ApplyFlow</h2>
+    <a href="{% url 'application_list' %}">Dashboard</a>
+    <a href="{% url 'application_list' %}">Applications</a>
     <form method="post" action="{% url 'logout'%}">
     {%csrf_token%}
     <button type="submit">Logout</button>
     </form>
+    </aside>
+    <main class="main-content">
+    <header class="main-header">
+    <h1>My Applications</h1>
+    <a href="{% url 'application_create' %}">+ Add Application </a>
+    </header>
     <form method="get">
 
     <!-- Search -->
@@ -34,14 +45,18 @@
 
     <button type="submit">Apply</button>
 
-</form>
-    Total Applications:{{ applications|length }}
-    <p>Applied: {{ applied_count }}</p>
-    <p>Interview: {{ interview_count }}</p>
-    <p>Offer: {{ offer_count }}</p>
-    <p>Rejected: {{ rejected_count }}</p>
-    <p>Wishlist:{{wishlist_count}}</p>
+    </form>
+    <section class="stats-grid">
+    <div class="stat-card">Applications:{{ applications|length }}</div>
+    <div class="stat-card"><p>Applied: {{ applied_count }}</p></div>
+    <div class="stat-card"><p>Interview: {{ interview_count }}</p></div>
+    <div class="stat-card"><p>Offer: {{ offer_count }}</p></div>
+    <div class="stat-card"><p>Rejected: {{ rejected_count }}</p></div>
+    <div class="stat-card"><p>Wishlist:{{wishlist_count}}</p></div>
+    </section>
+    <section class="applications-list">
     {% for application in applications %}
+    <article class="application-card">
     <div>
     {{ application.company }}
     <a href="{% url 'application_edit' application.id %}">Edit</a>
@@ -59,6 +74,10 @@
     <div>
     {{application.created_at}}
     </div>
+    </article>
     {% endfor %}
+    </section>
+    </main>
+    </div>
 </body>
 </html>
