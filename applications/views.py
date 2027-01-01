@@ -5,6 +5,7 @@ from django.shortcuts import redirect , get_object_or_404
 from .forms import ApplicationForm
 from django.http import HttpResponseNotAllowed
 from django.db.models import Q
+from django.contrib import messages
 @login_required
 def application_list(request):
     user = request.user
@@ -42,6 +43,7 @@ def application_create(request):
             application=form.save(commit=False)
             application.user = request.user
             application.save()
+            messages.success(request, "Application added successfully!")
             return redirect("application_list")
     else:
         form = ApplicationForm()
@@ -54,6 +56,7 @@ def application_edit(request,application_id):
         app = ApplicationForm(request.POST, instance=application)
         if app.is_valid():
             app.save()
+            messages.success(request, "Application added successfully!")
             return redirect("application_list")
     else:
         app = ApplicationForm(instance=application)
@@ -68,3 +71,7 @@ def application_delete(request,application_id):
         return redirect("application_list")
     else:
          return HttpResponseNotAllowed(["POST"])
+@login_required
+def application_detail(request,application_id):
+    application = get_object_or_404(JobApplication, id=application_id , user = request.user)
+    return render(request,"applications/detail.html",{"application":application})

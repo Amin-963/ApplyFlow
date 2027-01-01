@@ -1,14 +1,24 @@
 <!DOCTYPE html>
 <html>
 <head>
+    {% load static %}
     <title>ApplyFlow</title>
 </head>
 <body>
     <h1>Login </h1>
     <form method="post">
     {%csrf_token%}
-    {{form.as_p}}
+    <div>
+    {{ form.username.label_tag }}
+    {{ form.username }}
+    </div>
+    <div>
+    {{ form.password.label_tag }}
+    {{ form.password }}
+    <button type="button" id="Show-Hide">Show</button>
+    </div>
     <button type="submit">Login</button>
     </form>
+    <script src="{% static 'js/script.js' %}" defer></script>
 </body>
 </html>

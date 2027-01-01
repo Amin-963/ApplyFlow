@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Details</title>
+</head>
+<body>
+    <div class="detail-container">
+    <h1>Application Details</h1>
+    <p>{{application.company}}</p>
+    <p>{{application.position}}</p>
+    <p>{{application.status}}</p>
+    <p>{{application.location}}</p>
+    <p>{{application.salary}}</p>
+    <p>{{application.work_type}}</p>
+    <p>{{application.created_at}}</p>
+    <p>{{application.updated_at}}</p>
+    {% if application.job_url %}
+    <a href="{{application.job_url}}" target="_blank">{{application.job_url}}</a>
+    {% endif %}
+    {% if application.notes %}
+    <p>{{application.notes}}</p>
+    {% endif %}
+    <a href="{% url 'application_list' %}">Dashboard</a>
+    <a href="{% url 'application_edit' application.id %}">Edit</a>
+    </div>
+</body>
+</html>

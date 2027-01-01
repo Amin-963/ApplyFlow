@@ -6,6 +6,11 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+    {% if messages %}
+    {% for message in messages %}
+    <p>{{message}}</p>
+    {%endfor%}
+    {% endif %}
     <div class="dashboard">
     <aside class="sidebar">
     <h2>ApplyFlow</h2>
@@ -60,7 +65,8 @@
     <div>
     {{ application.company }}
     <a href="{% url 'application_edit' application.id %}">Edit</a>
-    <form method="post" action="{% url 'application_delete' application.id %}" onsubmit="return confirm('Are you sure you want to delete this application?')">
+    <a href="{% url 'application_detail' application.id %}">Details</a>
+    <form method="post" action="{% url 'application_delete' application.id %}" class="delete-form" >
     {%csrf_token%}
     <button type="submit">Delete</button>
     </form>
@@ -75,9 +81,13 @@
     {{application.created_at}}
     </div>
     </article>
+    {% empty %}
+    <p>No applications found yet.</p>
+    <a href="{% url 'application_create' %}">Add your first application</a>
     {% endfor %}
     </section>
     </main>
     </div>
+    <script src="{% static 'js/script.js' %}" defer></script>
 </body>
 </html>
